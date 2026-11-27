@@ -1,0 +1,48 @@
+body {
+  padding: 50px;
+  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+}
+
+a {
+  color: #00B7FF;
+}
+
+#chat {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 340px;
+  max-width: calc(100% - 32px);
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+#chat summary {
+  padding: 8px;
+  cursor: pointer;
+}
+
+#mensajes {
+  height: 220px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0 8px;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+#mensajes .privado {
+  color: #7b3fb5;
+}
+
+#enviar {
+  display: flex;
+  gap: 4px;
+  padding: 8px;
+}
+
+#texto {
+  flex: 1;
+  min-width: 0;
+}

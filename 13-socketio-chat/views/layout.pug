@@ -1,0 +1,19 @@
+doctype html
+html
+  head
+    title= title
+    link(rel='stylesheet', href='/stylesheets/style.css')
+  body
+    block content
+    //- El chat está en el layout para que aparezca en todas las páginas
+    if usuario
+      details#chat(data-usuario=usuario)
+        summary Chat (#{usuario})
+        ul#mensajes
+        form#enviar
+          select#destinatario(aria-label='Destinatario')
+            option(value='') Todos
+          input#texto(type='text', aria-label='Mensaje', maxlength='500', autocomplete='off', required)
+          button(type='submit') Enviar
+      script(src='/socket.io/socket.io.js')
+      script(src='/javascripts/chat.js')
