@@ -18,7 +18,13 @@ http
 
     // GET /peliculas/:titulo
     if (partes[1]) {
-      const titulo = decodeURIComponent(partes[1]).toLowerCase();
+      let titulo;
+      try {
+        titulo = decodeURIComponent(partes[1]).toLowerCase();
+      } catch {
+        // Codificación mal formada, p. ej. /peliculas/%
+        return responder(res, 400, { error: "Título mal codificado" });
+      }
       const pelicula = peliculas.find((p) => p.titulo.toLowerCase() === titulo);
       return pelicula ? responder(res, 200, pelicula) : responder(res, 404, { error: "Película no encontrada" });
     }

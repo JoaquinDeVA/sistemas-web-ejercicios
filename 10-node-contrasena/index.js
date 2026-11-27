@@ -9,6 +9,11 @@ const DICCIONARIO = new Function(`${codigo}; return DICCIONARIO;`)();
 
 const PUERTO = 3000;
 
+// El separador lo escribe el usuario: hay que escaparlo antes de meterlo en el HTML
+function escaparHtml(texto) {
+  return texto.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}
+
 const servidor = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   if (url.pathname !== "/") {
@@ -35,7 +40,7 @@ const servidor = http.createServer((req, res) => {
     return res.end(JSON.stringify({ contrasena, longitud: contrasena.length, entropiaBits: Number(entropia.toFixed(1)), solida: entropia >= 60 }));
   }
   res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-  res.end(`<h1>Contraseña</h1><p>${contrasena}</p>`);
+  res.end(`<h1>Contraseña</h1><p>${escaparHtml(contrasena)}</p>`);
 });
 
 servidor.listen(PUERTO, () => console.log(`http://localhost:${PUERTO}/?palabras=4`));

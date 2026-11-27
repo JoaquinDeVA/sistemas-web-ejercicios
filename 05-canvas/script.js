@@ -19,6 +19,9 @@ const TEMP_AMBIENTE = 35;
 const TEMP_THROTTLING = 90; // A partir de aquí el portátil se frena
 const TEMP_APAGADO = 105;
 
+const taza = new Image();
+taza.src = 'taza.svg';
+
 // Estado. Las velocidades están en unidades por segundo, así la animación
 // no depende de la tasa de refresco del monitor.
 const activas = new Set();
@@ -359,6 +362,7 @@ function dibujar() {
   dibujarMonitor();
   dibujarPortatil();
   dibujarTermometro(30, 110, 36, 460);
+  ctx.drawImage(taza, 130, 575, 90, 90); // la taza de café junto al portátil
 
   texto(`${temperatura.toFixed(0)} °C`, ANCHO / 2, 70, '#e5e7eb', 'bold 56px system-ui', 'center');
   if (apagado) {
